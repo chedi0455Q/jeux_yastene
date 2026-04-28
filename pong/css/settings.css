@@ -1,0 +1,93 @@
+/**
+ * settings.css – Styles de la page de paramètres (settings.html)
+ */
+
+.page-settings {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  padding:        28px 24px 40px;
+  gap:            10px;
+  min-height:     100vh;
+}
+
+/* ── Barre supérieure ───────────────────────────────────────── */
+.topbar-inner {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  width:           100%;
+  max-width:       440px;
+  margin-bottom:   16px;
+}
+.topbar-inner__spacer { width: 80px; }
+
+/* ── Ligne de paramètre ─────────────────────────────────────── */
+.setting-row {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  width:           100%;
+  max-width:       440px;
+  padding:         18px 0;
+  border-bottom:   1px solid var(--border);
+}
+.setting-row:last-of-type { border-bottom: none; }
+
+.setting-label {
+  font-size:      11px;
+  letter-spacing: 3px;
+  color:          var(--text-muted);
+}
+
+/* ── Toggle ON/OFF ──────────────────────────────────────────── */
+.toggle-group { display: flex; align-items: center; gap: 10px; }
+.toggle-value {
+  font-size:      12px;
+  letter-spacing: 2px;
+  color:          var(--text);
+  min-width:      52px;
+  text-align:     right;
+}
+
+.toggle-track {
+  position:      relative;
+  width:         44px;
+  height:        24px;
+  background:    var(--toggle-track);
+  border-radius: 12px;
+  cursor:        pointer;
+  border:        1px solid var(--border);
+  transition:    background var(--transition);
+  flex-shrink:   0;
+}
+.toggle-track.is-active { background: var(--toggle-active); border-color: var(--toggle-active); }
+
+.toggle-thumb {
+  position:      absolute;
+  top:           3px;
+  left:          3px;
+  width:         16px;
+  height:        16px;
+  border-radius: 50%;
+  background:    var(--toggle-thumb);
+  transition:    transform var(--transition);
+  box-shadow:    0 1px 3px rgba(0,0,0,0.3);
+}
+.toggle-track.is-active .toggle-thumb { transform: translateX(20px); }
+
+/* ── Sélecteur de langue ────────────────────────────────────── */
+.lang-group { display: flex; gap: 8px; }
+.btn--lang  { font-size: 11px; letter-spacing: 2px; padding: 6px 16px; }
+.btn--lang.is-selected {
+  background:   var(--diff-selected-bg);
+  color:        var(--diff-selected-color);
+  border-color: var(--diff-selected-bg);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .page-settings { padding: 20px 16px 32px; }
+  .topbar-inner  { max-width: 100%; }
+  .setting-row   { max-width: 100%; }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PONG</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+</head>
+
+<body class="page-menu" data-theme="dark">
+
+
+  <div class="menu__header">
+    <h1 class="logo">PONG</h1>
+    <p class="menu__subtitle" data-i18n="subtitle">2 JOUEURS · LOCAL</p>
+  </div>
+
+
+  <section class="section">
+    <h2 class="section__title" data-i18n="difficulty">DIFFICULTÉ</h2>
+    <div class="diff-row">
+      <button class="btn btn--diff" data-diff="easy"    data-i18n="easy">FACILE</button>
+      <button class="btn btn--diff is-selected" data-diff="medium"  data-i18n="medium">MOYEN</button>
+      <button class="btn btn--diff" data-diff="extreme" data-i18n="extreme">EXTRÊME</button>
+    </div>
+    <p id="diffDesc" class="diff-desc note"></p>
+  </section>
+
+
+  <div class="players-row">
+    <div class="player-col">
+      <h2 class="section__title" data-i18n="player1">JOUEUR 1</h2>
+      <input id="p1NameInput" class="input-field" type="text" maxlength="12"
+             autocomplete="off" data-i18n-placeholder="p1_placeholder" placeholder="Prénom J1"/>
+      <span class="player-col__hint" data-i18n="p1_hint">W / S</span>
+    </div>
+    <div class="player-col">
+      <h2 class="section__title" data-i18n="player2">JOUEUR 2</h2>
+      <input id="p2NameInput" class="input-field" type="text" maxlength="12"
+             autocomplete="off" data-i18n-placeholder="p2_placeholder" placeholder="Prénom J2"/>
+      <span class="player-col__hint" data-i18n="p2_hint">↑ / ↓</span>
+    </div>
+  </div>
+
+
+  <div class="cta-row">
+    <button id="btnSkins"    class="btn btn--side" data-i18n="btn_skins">🎨 SKINS</button>
+    <button id="playBtn"     class="btn btn--play" data-i18n="play">▶ JOUER</button>
+    <button id="btnSettings" class="btn btn--side" data-i18n="btn_settings">⚙ RÉGLAGES</button>
+  </div>
+
+  <p class="note" data-i18n="footer_menu">Premier à 7 points · ÉCHAP pour pause</p>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

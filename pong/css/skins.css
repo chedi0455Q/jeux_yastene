@@ -1,0 +1,103 @@
+/**
+ * skins.css – Styles de la page de sélection des skins (skins.html)
+ */
+
+.page-skins {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  padding:        28px 24px 40px;
+  gap:            28px;
+  min-height:     100vh;
+}
+
+/* ── Barre supérieure ───────────────────────────────────────── */
+.topbar-inner {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  width:           100%;
+  max-width:       720px;
+}
+.topbar-inner__spacer { width: 90px; }
+
+/* ── Rangée 3 colonnes (P1 / Balle / P2) ───────────────────── */
+.skins-row {
+  display:   flex;
+  gap:       32px;
+  width:     100%;
+  max-width: 720px;
+}
+.skins-col {
+  flex:           1;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            10px;
+}
+.skins-col__hint { font-size: 10px; color: var(--text-muted); letter-spacing: 2px; }
+
+/* ── Séparateur vertical ────────────────────────────────────── */
+.divider-v {
+  width:       1px;
+  background:  var(--border);
+  align-self:  stretch;
+  flex-shrink: 0;
+}
+
+/* ── Grille de skins ────────────────────────────────────────── */
+.skin-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   8px;
+  width:                 100%;
+}
+
+/* ── Carte de skin ──────────────────────────────────────────── */
+.skin-card {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            7px;
+  padding:        10px 6px;
+  background:     var(--card-bg);
+  border:         1px solid var(--card-border);
+  border-radius:  var(--radius);
+  cursor:         pointer;
+  font-family:    var(--font);
+  color:          var(--text-muted);
+  font-size:      8px;
+  letter-spacing: 1.5px;
+  transition:     border-color var(--transition), background var(--transition),
+                  color var(--transition);
+}
+.skin-card:hover { border-color: var(--btn-hover-border); }
+.skin-card.is-selected {
+  background:   var(--card-selected-bg);
+  border-color: var(--card-selected-border);
+  color:        var(--text);
+}
+
+/* Aperçu visuel du skin */
+.skin-dot {
+  display:       block;
+  width:         16px;
+  height:        16px;
+  border-radius: 50%;
+  flex-shrink:   0;
+  border:        1px solid rgba(128,128,128,0.2); /* contour léger pour les couleurs claires */
+}
+.skin-dot--paddle {
+  width:         7px;
+  height:        22px;
+  border-radius: 3px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .page-skins    { padding: 20px 14px 32px; gap: 20px; }
+  .skins-row     { flex-direction: column; gap: 20px; }
+  .divider-v     { display: none; }
+  .skin-grid     { grid-template-columns: repeat(3, 1fr); }
+  .skins-col     { width: 100%; }
+}

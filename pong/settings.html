@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PONG – Paramètres</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+
+<body class="page-settings" data-theme="dark">
+
+  
+  <div class="topbar-inner">
+    <button id="backBtn" class="btn" data-i18n="back">← RETOUR</button>
+    <h1 class="logo--small" data-i18n="settings_title">PARAMÈTRES</h1>
+    <div class="topbar-inner__spacer"></div>
+  </div>
+
+ 
+  <div class="setting-row">
+    <span class="setting-label" data-i18n="sound">SON</span>
+    <div class="toggle-group">
+      <span id="soundValue" class="toggle-value">—</span>
+      <div id="soundTrack" class="toggle-track">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="setting-row">
+    <span class="setting-label" data-i18n="theme_label">THÈME</span>
+    <div class="toggle-group">
+      <span id="themeValue" class="toggle-value">—</span>
+      <div id="themeTrack" class="toggle-track">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="setting-row">
+    <span class="setting-label" data-i18n="lang_label">LANGUE</span>
+    <div class="lang-group">
+      <button class="btn btn--lang" data-lang="fr">FR</button>
+      <button class="btn btn--lang" data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+📁 DOSSIER AUDIO / AUDIO FOLDER
+================================
+
+Place tes fichiers MP3 ici :
+Put your MP3 files here:
+
+  audio/menu.mp3      → Musique des menus (boucle)   / Menu background music (loops)
+  audio/jeux.mp3      → Musique pendant la partie     / In-game music (loops)
+  audio/victoir.mp3   → Fanfare de victoire (1x)      / Victory jingle (plays once)
+
+Les fichiers doivent s'appeler exactement comme indiqué ci-dessus.
+Files must be named exactly as shown above.

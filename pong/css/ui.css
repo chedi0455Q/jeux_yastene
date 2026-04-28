@@ -1,0 +1,93 @@
+/**
+ * ui.css
+ * Reset, typographie et composants partagés entre toutes les pages.
+ * Inclut le responsive de base (mobile-first).
+ */
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ── Corps ──────────────────────────────────────────────────── */
+body {
+  background:  var(--bg);
+  color:       var(--text);
+  font-family: var(--font);
+  min-height:  100vh;
+  user-select: none;
+  transition:  background var(--transition), color var(--transition);
+}
+
+/* ── Bouton générique ───────────────────────────────────────── */
+.btn {
+  background:     transparent;
+  border:         1px solid var(--btn-border);
+  color:          var(--btn-color);
+  font-family:    var(--font);
+  font-size:      11px;
+  letter-spacing: 2px;
+  padding:        8px 18px;
+  border-radius:  var(--radius);
+  cursor:         pointer;
+  white-space:    nowrap;
+  transition:     border-color var(--transition), color var(--transition),
+                  background var(--transition);
+}
+.btn:hover { border-color: var(--btn-hover-border); color: var(--btn-hover-color); }
+
+/* ── Bouton vert (JOUER / RESTART) ─────────────────────────── */
+.btn--play {
+  border-color:   #22c55e;
+  color:          #22c55e;
+  font-size:      14px;
+  letter-spacing: 5px;
+  padding:        13px 44px;
+}
+.btn--play:hover { background: #22c55e; color: #000; border-color: #22c55e; }
+
+/* ── Bouton secondaire (SKINS / RÉGLAGES dans menu) ─────────── */
+.btn--side {
+  font-size:      11px;
+  letter-spacing: 2px;
+  padding:        10px 20px;
+}
+
+/* ── Bouton icône (⏸ ⚙) ────────────────────────────────────── */
+.btn--icon {
+  font-size: 14px;
+  padding:   7px 11px;
+  letter-spacing: 0;
+}
+
+/* ── Champ texte ────────────────────────────────────────────── */
+.input-field {
+  background:     var(--input-bg);
+  border:         1px solid var(--input-border);
+  color:          var(--text);
+  font-family:    var(--font);
+  font-size:      12px;
+  letter-spacing: 2px;
+  padding:        9px 12px;
+  border-radius:  var(--radius);
+  outline:        none;
+  text-align:     center;
+  width:          100%;
+  text-transform: uppercase;
+  transition:     border-color var(--transition);
+}
+.input-field::placeholder { color: var(--input-placeholder); letter-spacing: 1px; }
+.input-field:focus         { border-color: var(--input-focus); }
+
+/* ── Logos ──────────────────────────────────────────────────── */
+.logo        { font-size: clamp(28px, 6vw, 44px); letter-spacing: clamp(8px, 2vw, 18px); text-align: center; }
+.logo--small { font-size: clamp(14px, 3vw, 20px); letter-spacing: clamp(4px, 1vw, 10px); text-align: center; }
+
+/* ── Note bas de page ───────────────────────────────────────── */
+.note { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; text-align: center; }
+
+/* ── Titre de section ───────────────────────────────────────── */
+.section__title {
+  font-size:      10px;
+  letter-spacing: 4px;
+  color:          var(--text-muted);
+  text-align:     center;
+}

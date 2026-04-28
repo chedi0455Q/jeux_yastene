@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PONG – Partie</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body class="page-game" data-theme="dark">
+  <div class="topbar-game">
+    <button id="menuBtn" class="btn" data-i18n="menu">← MENU</button>
+    <div class="score-bar">
+      <div class="score-player">
+        <span id="p1Name" class="score-player__name">J1</span>
+        <span id="s1"     class="score-player__points">0</span>
+      </div>
+      <span class="score-bar__sep">—</span>
+      <div class="score-player">
+        <span id="p2Name" class="score-player__name">J2</span>
+        <span id="s2"     class="score-player__points">0</span>
+      </div>
+    </div>
+    <div class="topbar-game__right">
+      <button id="pauseBtn"    class="btn btn--icon">⏸</button>
+      <button id="settingsBtn" class="btn btn--icon">⚙</button>
+    </div>
+  </div>
+  <span id="diffBadge" class="difficulty-badge">MOYEN</span>
+  <div class="canvas-wrapper">
+    <canvas id="pong" class="game-canvas" width="700" height="420"></canvas>
+  </div>
+  <div class="btn-row">
+    <button id="restartBtn" class="btn btn--play" data-i18n="restart">↺ RESTART</button>
+  </div>
+  <p class="note" data-i18n="footer_game">ÉCHAP : pause</p>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

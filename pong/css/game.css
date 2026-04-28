@@ -1,0 +1,105 @@
+/**
+ * game.css – Page de jeu (game.html)
+ * Topbar redesignée : score au centre, pause+réglages à droite.
+ * Canvas responsive avec mise à l'échelle CSS.
+ */
+
+/* ── Structure principale ───────────────────────────────────── */
+.page-game {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  gap:             10px;
+  min-height:      100vh;
+  padding:         16px;
+}
+
+/* ── Barre supérieure ───────────────────────────────────────── */
+.topbar-game {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  width:           100%;
+  max-width:       700px;
+  gap:             8px;
+}
+
+/* Groupe droite : boutons Pause + Paramètres */
+.topbar-game__right { display: flex; gap: 6px; align-items: center; }
+
+/* ── Score (centre de la topbar) ────────────────────────────── */
+.score-bar {
+  display:     flex;
+  align-items: center;
+  gap:         20px;
+  flex:        1;
+  justify-content: center;
+}
+.score-player {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            1px;
+}
+.score-player__name {
+  font-size:      9px;
+  letter-spacing: 2px;
+  color:          var(--text-muted);
+  max-width:      100px;
+  overflow:       hidden;
+  text-overflow:  ellipsis;
+  white-space:    nowrap;
+  text-transform: uppercase;
+}
+.score-player__points { font-size: clamp(22px, 5vw, 30px); letter-spacing: 3px; }
+.score-bar__sep       { font-size: 18px; color: var(--text-sub); }
+
+/* ── Badge difficulté ───────────────────────────────────────── */
+.difficulty-badge {
+  font-size:      9px;
+  letter-spacing: 3px;
+  color:          var(--text-muted);
+  border:         1px solid var(--border);
+  border-radius:  var(--radius);
+  padding:        3px 10px;
+}
+
+/* ── Canvas wrapper (responsive) ───────────────────────────── */
+.canvas-wrapper {
+  width:     100%;
+  max-width: 700px;
+}
+
+.game-canvas {
+  display:       block;
+  width:         100%;         /* mis à l'échelle CSS – résolution interne reste 700×420 */
+  aspect-ratio:  700 / 420;
+  border:        1px solid var(--canvas-border);
+  border-radius: 6px;
+  background:    var(--canvas-bg);
+}
+
+/* ── Boutons bas ────────────────────────────────────────────── */
+.btn-row { display: flex; gap: 10px; }
+
+/* Pause button active state */
+.btn--icon.is-paused {
+  border-color: #22c55e;
+  color:        #22c55e;
+}
+
+/* ── Responsive : tablette ──────────────────────────────────── */
+@media (max-width: 740px) {
+  .page-game     { padding: 10px 12px; gap: 8px; }
+  .topbar-game   { max-width: 100%; }
+}
+
+/* ── Responsive : mobile (< 480px) ─────────────────────────── */
+@media (max-width: 480px) {
+  .score-player__name   { display: none; } /* trop serré, on cache les noms */
+  .score-player__points { font-size: 22px; }
+  .difficulty-badge     { display: none; }
+  .btn-row              { width: 100%; }
+  .btn-row .btn--play   { flex: 1; text-align: center; }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PONG – Tests</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0a; color: #ccc; font-family: 'Share Tech Mono', monospace; padding: 32px 24px 48px; min-height: 100vh; }
+    h1   { font-size: 26px; letter-spacing: 10px; color: #fff; margin-bottom: 4px; }
+    .meta { font-size: 11px; color: #333; margin-bottom: 28px; letter-spacing: 1px; }
+
+    #summary { font-size: 13px; letter-spacing: 2px; padding: 12px 20px; border-radius: 4px; margin-bottom: 28px; border: 1px solid; }
+    #summary.pass { color: #22c55e; border-color: #22c55e; background: rgba(34,197,94,.07); }
+    #summary.fail { color: #ef4444; border-color: #ef4444; background: rgba(239,68,68,.07); }
+
+    .suite { margin-bottom: 28px; }
+    .suite-title { font-size: 10px; letter-spacing: 4px; color: #444; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #151515; }
+
+    .test-row { display: flex; flex-direction: column; gap: 4px; padding: 7px 0; border-bottom: 1px solid #111; }
+    .test-row:last-child { border-bottom: none; }
+    .test-label { font-size: 12px; letter-spacing: 1px; }
+    .test-row.pass .test-label { color: #22c55e; }
+    .test-row.fail .test-label { color: #ef4444; }
+
+    .test-error { font-size: 11px; color: #f87171; background: #1a0808; border-left: 2px solid #ef4444; padding: 8px 12px; white-space: pre-wrap; border-radius: 2px; margin-top: 4px; }
+
+    .back { display: inline-block; margin-top: 32px; font-size: 11px; letter-spacing: 2px; color: #333; text-decoration: none; }
+    .back:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>TESTS</h1>
+  <p class="meta">Ouvre tests/index.html dans ton navigateur · aucune installation requise</p>
+
+  <div id="summary">Chargement…</div>
+  <div id="results"></div>
+  <a class="back" href="../index.html">← Retour au jeu</a>
+
+  <!--
+    ORDRE DE CHARGEMENT — important :
+    1. config.js   → SKINS, DIFFICULTY, GAME_CONFIG, STORAGE, getSkinColor()
+    2. i18n.js     → I18N, t()  (dépend de STORAGE)
+    3. physics.js  → les vraies fonctions testées  ← LE VRAI CODE DU JEU
+    4. runner.js   → describe(), test(), expect()
+    5. *.test.js   → les suites de tests
+  -->
+  <script src="../js/config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/physics.js"></script>  <!-- ← même fichier que le jeu -->
+
+  <script src="runner.js"></script>
+  <script src="config.test.js"></script>
+  <script src="i18n.test.js"></script>
+  <script src="physics.test.js"></script>
+
+  <script>Runner.render('results');</script>
+</body>
+</html>
